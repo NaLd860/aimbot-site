@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aimbot / Easy Edit - Switches</title>
+  <style>
+    :root{
+      --page-blue: #0d6efd; /* fond principal */
+      --card-bg: rgba(255,255,255,0.06);
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.85);
+    }
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{
+      background: var(--page-blue);
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+    }
+
+    .container{
+      width:100%;
+      max-width:520px;
+      display:grid;
+      gap:20px;
+    }
+
+    .card{
+      background: var(--card-bg);
+      border-radius:12px;
+      padding:20px 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .title{
+      font-size:1.4rem;
+      font-weight:700;
+      letter-spacing:0.4px;
+      margin:0;
+    }
+    .subtitle{font-size:0.95rem;color:var(--muted);margin-top:6px}
+
+    /* Switch */
+    .switch-wrap{display:flex;flex-direction:column;align-items:flex-end}
+    .switch{
+      --w:56px; --h:32px; /* taille du track */
+      width:var(--w);
+      height:var(--h);
+      position:relative;
+      display:inline-block;
+    }
+    .switch input{display:none}
+
+    /* track */
+    .track{
+      width:100%;
+      height:100%;
+      border-radius:999px;
+      background: #d32f2f; /* rouge = off par défaut */
+      display:block;
+      transition:background-color 220ms ease, box-shadow 220ms ease;
+      box-shadow: inset 0 -4px 10px rgba(0,0,0,0.25);
+    }
+
+    /* thumb */
+    .thumb{
+      position:absolute;
+      top:50%;
+      left:6px;
+      transform:translateY(-50%);
+      width:calc(var(--h) - 10px);
+      height:calc(var(--h) - 10px);
+      border-radius:50%;
+      background:#fff;
+      transition: left 220ms cubic-bezier(.2,.9,.2,1), transform 220ms ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.32);
+    }
+
+    /* état ON */
+    .switch input:checked + .track{
+      background: #2e7d32; /* vert = on */
+      box-shadow: inset 0 -4px 10px rgba(0,0,0,0.18);
+    }
+    .switch input:checked + .track + .thumb{ /* note: adjust DOM below: we will place thumb after track for selector simplicity */
+      left: calc(100% - (var(--h) - 10px) - 6px);
+      transform:translateY(-50%);
+    }
+
+    /* on/off label */
+    .state-label{
+      font-size:0.85rem;
+      font-weight:600;
+      margin-top:6px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:0.7px;
+    }
+
+    /* small helper for accessibility / spacing */
+    .left-col{display:flex;flex-direction:column}
+
+    @media (max-width:420px){
+      .container{padding:0 8px}
+      .title{font-size:1.15rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="card" id="card-aimbot">
+      <div class="left-col">
+        <h2 class="title">aimbot</h2>
+        <div class="subtitle">Activez ou désactivez l'option</div>
+      </div>
+
+      <div class="switch-wrap">
+        <!-- structure: input + track + thumb -->
+        <label class="switch" aria-label="Interrupteur aimbot">
+          <input type="checkbox" id="toggle-aimbot" aria-checked="false">
+          <span class="track"></span>
+          <span class="thumb" aria-hidden="true"></span>
+        </label>
+        <div class="state-label" id="label-aimbot">OFF</div>
+      </div>
+    </div>
+
+    <div class="card" id="card-easyedit">
+      <div class="left-col">
+        <h2 class="title">easy edit</h2>
+        <div class="subtitle">Activez ou désactivez l'option</div>
+      </div>
+
+      <div class="switch-wrap">
+        <label class="switch" aria-label="Interrupteur easy edit">
+          <input type="checkbox" id="toggle-easyedit" aria-checked="false">
+          <span class="track"></span>
+          <span class="thumb" aria-hidden="true"></span>
+        </label>
+        <div class="state-label" id="label-easyedit">OFF</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Récupère les éléments
+    const tAimbot = document.getElementById('toggle-aimbot');
+    const lAimbot = document.getElementById('label-aimbot');
+    const tEasy = document.getElementById('toggle-easyedit');
+    const lEasy = document.getElementById('label-easyedit');
+
+    // Mise à jour de l'attribut aria et du texte ON/OFF
+    function updateLabel(toggle, label){
+      const on = toggle.checked;
+      toggle.setAttribute('aria-checked', on ? 'true' : 'false');
+      label.textContent = on ? 'ON' : 'OFF';
+    }
+
+    // Écouteurs
+    tAimbot.addEventListener('change', () => updateLabel(tAimbot, lAimbot));
+    tEasy.addEventListener('change', () => updateLabel(tEasy, lEasy));
+
+    // Initialisation (assure que le texte correspond à l'état)
+    updateLabel(tAimbot, lAimbot);
+    updateLabel(tEasy, lEasy);
+  </script>
+</body>
+</html>
